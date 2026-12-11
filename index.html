@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PUNAM DENTAL CLINIC - INVOICE</title>
+
+<style>
+
+@page{
+    size:A4;
+    margin:4mm;
+}
+
+/* ===== RESET ===== */
+
+*{
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+/* ===== BODY ===== */
+
+body{
+    margin:0;
+    padding:8px;
+    background:#f2f2f2;
+}
+
+/* ===== PAGE ===== */
+
+.invoice{
+
+    width:210mm;
+
+    min-height:297mm;
+
+    margin:auto;
+
+    background:#fff;
+
+    border:1px solid #d8d8d8;
+
+    padding:6mm;
+}
+
+/* ===== EDITABLE ===== */
+
+[contenteditable="true"]{
+    outline:none;
+}
+
+/* ===== LABEL ===== */
+
+.label-space{
+    display:inline-block;
+    margin:0 4px;
+}
+
+/* ===== HEADER ===== */
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:stretch;
+
+    gap:20px;
+
+    border-bottom:1px solid #d8d8d8;
+
+    padding-bottom:6px;
+}
+
+/* ===== LEFT ===== */
+
+.left{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+}
+
+/* ===== RIGHT ===== */
+
+.right{
+
+    width:280px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:flex-end;
+
+    text-align:right;
+}
+
+/* ===== TEXT ===== */
+
+.left h2{
+
+    margin:0 0 4px 0;
+
+    font-size:28px;
+}
+
+.right h3{
+
+    margin:0 0 4px 0;
+
+    font-size:24px;
+}
+
+.left p,
+.right p{
+
+    margin:2px 0;
+
+    font-size:14px;
+
+    line-height:1.4;
+}
+
+/* ===== TITLE ===== */
+
+.title{
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    margin:14px 0;
+}
+
+.title u{
+
+    text-decoration:none;
+
+    display:inline-block;
+
+    border-bottom:1px solid #000;
+
+    padding-bottom:2px;
+}
+
+/* ===== INFO ===== */
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    border:1px solid #d8d8d8;
+}
+
+.info-item{
+
+    border:1px solid #d8d8d8;
+
+    padding:8px 10px;
+
+    font-size:14px;
+
+    min-height:40px;
+
+    display:flex;
+
+    align-items:center;
+
+    line-height:1.4;
+}
+
+/* ===== TABLE ===== */
+
+.bill-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:14px;
+
+    table-layout:fixed;
+}
+
+/* ===== HEADINGS ===== */
+
+.bill-table th{
+
+    background:#f5f5f5;
+
+    font-weight:bold;
+
+    text-align:center !important;
+
+    vertical-align:middle;
+
+    padding:9px 6px;
+
+    line-height:1.2;
+
+    white-space:nowrap;
+
+    border:1px solid #d8d8d8;
+}
+
+/* ===== CELLS ===== */
+
+.bill-table td{
+
+    border:1px solid #d8d8d8;
+
+    padding:8px;
+
+    font-size:14px;
+
+    vertical-align:middle;
+}
+
+/* ===== S.NO ===== */
+
+.bill-table th:nth-child(1),
+.bill-table td:nth-child(1){
+
+    width:55px;
+
+    min-width:55px;
+
+    max-width:55px;
+
+    text-align:center !important;
+
+    vertical-align:middle;
+
+    white-space:nowrap;
+}
+
+/* ===== PARTICULAR ===== */
+
+.bill-table th:nth-child(2){
+
+    width:auto;
+
+    text-align:center !important;
+}
+
+.bill-table td:nth-child(2){
+
+    text-align:left;
+}
+
+/* ===== QTY ===== */
+
+.bill-table th:nth-child(3),
+.bill-table td:nth-child(3){
+
+    width:80px;
+
+    text-align:center !important;
+}
+
+/* ===== RATE ===== */
+
+.bill-table th:nth-child(4),
+.bill-table td:nth-child(4){
+
+    width:110px;
+
+    text-align:center !important;
+}
+
+/* ===== AMOUNT ===== */
+
+.bill-table th:nth-child(5),
+.bill-table td:nth-child(5){
+
+    width:120px;
+
+    text-align:center !important;
+}
+
+/* ===== INPUT ===== */
+
+.table-input{
+
+    width:100%;
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    font-size:14px;
+
+    padding:0;
+
+    margin:0;
+}
+
+/* ===== INPUT ALIGN ===== */
+
+.qty,
+.rate,
+.amount{
+
+    text-align:center !important;
+}
+
+/* ===== PARTICULAR INPUT ===== */
+
+.particular-input{
+
+    width:100%;
+
+    border:none;
+
+    outline:none;
+
+    resize:none;
+
+    overflow:hidden;
+
+    background:transparent;
+
+    font-size:14px;
+
+    line-height:1.35;
+
+    padding:0;
+
+    margin:0;
+}
+
+/* ===== PAYMENT ===== */
+
+.payment-wrapper{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-start;
+
+    margin-top:14px;
+
+    gap:16px;
+}
+
+/* ===== STATUS ===== */
+
+.payment-status{
+
+    flex:1;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+    padding-top:4px;
+}
+
+/* ===== AMOUNT TABLE ===== */
+
+.amount-box table{
+
+    border-collapse:collapse;
+}
+
+.amount-box td{
+
+    border:1px solid #d8d8d8;
+
+    padding:7px 10px;
+
+    font-size:14px;
+
+    white-space:nowrap;
+}
+
+.amount-box td:first-child{
+
+    font-weight:500;
+
+    padding-right:16px;
+}
+
+.amount-box td:last-child{
+
+    text-align:right;
+}
+
+/* ===== NOTE ===== */
+
+.note{
+
+    margin-top:12px;
+
+    font-size:14px;
+
+    line-height:1.5;
+}
+
+.note-title{
+
+    font-weight:bold;
+
+    border-bottom:1px solid #000;
+
+    display:inline-block;
+
+    margin-bottom:4px;
+}
+
+/* ===== SIGN ===== */
+
+.authorised-area{
+
+    width:100%;
+
+    margin-top:14px;
+
+    display:flex;
+
+    justify-content:flex-end;
+}
+
+.authorised-box{
+
+    width:240px;
+
+    text-align:center;
+}
+
+/* ===== 2 LINE GAP ===== */
+
+.sign-text{
+
+    margin-bottom:55px;
+
+    font-size:14px;
+}
+
+/* ===== BUTTONS ===== */
+
+.download-btn{
+
+    margin-top:18px;
+
+    text-align:center;
+}
+
+button{
+
+    padding:10px 18px;
+
+    font-size:14px;
+
+    border:1px solid #d8d8d8;
+
+    background:#f5f5f5;
+
+    cursor:pointer;
+
+    margin:4px;
+
+    border-radius:4px;
+}
+
+/* ===== PRINT ===== */
+
+@media print{
+
+    body{
+        background:#fff;
+        padding:0;
+    }
+
+    .invoice{
+        border:none;
+    }
+
+    .download-btn{
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="invoice">
+
+<!-- ===== HEADER ===== -->
+
+<div class="header">
+
+<!-- LEFT -->
+
+<div class="left">
+
+<h2 contenteditable="true">
+PUNAM DENTAL CLINIC
+</h2>
+
+<p contenteditable="true">
+<b>Address <span class="label-space">:</span></b>
+Mahuda More, Dhanbad, Jharkhand - 828305
+</p>
+
+<p contenteditable="true">
+<b>Contact No <span class="label-space">:</span></b>
+9572927165
+</p>
+
+<p contenteditable="true">
+<b>Email <span class="label-space">:</span></b>
+dentalpunam165@gmail.com
+</p>
+
+<p contenteditable="true">
+<b>Clinic Timing <span class="label-space">:</span></b>
+9:00 AM – 1:00 PM | 3:00 PM – 7:00 PM
+</p>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="right">
+
+<h3 contenteditable="true">
+Dr. B. Kumar
+</h3>
+
+<p contenteditable="true">
+BDS ( KU ) Dental Surgeon
+</p>
+
+<p contenteditable="true">
+<b>Regd. No <span class="label-space">:</span></b>
+A-336
+</p>
+
+</div>
+
+</div>
+
+<!-- ===== TITLE ===== -->
+
+<div class="title" contenteditable="true">
+<u>INVOICE</u>
+</div>
+
+<!-- ===== INFO ===== -->
+
+<div class="info-grid">
+
+<div class="info-item" contenteditable="true">
+<b>Invoice No <span class="label-space">:</span></b>
+PDC/2026/03/08/04
+</div>
+
+<div class="info-item" contenteditable="true">
+<b>Invoice Time <span class="label-space">:</span></b>
+08-03-2026 | 05:47 PM
+</div>
+
+<div class="info-item" contenteditable="true">
+<b>Patient Name <span class="label-space">:</span></b>
+Rahul Kr. Mahato
+</div>
+
+<div class="info-item" contenteditable="true">
+<b>Age / Gender <span class="label-space">:</span></b>
+29 / M
+</div>
+
+<div class="info-item" contenteditable="true">
+<b>Contact No <span class="label-space">:</span></b>
++91 6200928262
+</div>
+
+<div class="info-item" contenteditable="true">
+<b>Consultant By <span class="label-space">:</span></b>
+Dr. S.K.
+</div>
+
+</div>
+
+<!-- ===== TABLE ===== -->
+
+<table class="bill-table" id="billTable">
+
+<tr>
+
+<th>S.No</th>
+<th>Particular</th>
+<th>Qty</th>
+<th>Rate(₹)</th>
+<th>Amount(₹)</th>
+
+</tr>
+
+<tr>
+
+<td class="serialNo">1</td>
+
+<td>
+
+<textarea
+class="particular-input"
+rows="1"
+oninput="autoResize(this)">Root Canal Treatment</textarea>
+
+</td>
+
+<td>
+
+<input
+class="table-input qty"
+type="number"
+value="1"
+min="0">
+
+</td>
+
+<td>
+
+<input
+class="table-input rate"
+type="number"
+value="3500"
+min="0">
+
+</td>
+
+<td>
+
+<input
+class="table-input amount"
+type="text"
+value="3,500.00"
+readonly>
+
+</td>
+
+</tr>
+
+</table>
+
+<!-- ===== PAYMENT ===== -->
+
+<div class="payment-wrapper">
+
+<!-- LEFT -->
+
+<div class="payment-status" contenteditable="true">
+
+<b>Payment Mode <span class="label-space">:</span></b>
+Cash
+
+<br>
+
+<b>Payment Status <span class="label-space">:</span></b>
+Paid
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="amount-box">
+
+<table>
+
+<tr>
+
+<td>
+Gross Amount
+</td>
+
+<td>
+
+<input
+class="table-input"
+id="grossAmount"
+type="text"
+readonly>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+Discount
+</td>
+
+<td>
+
+<input
+class="table-input"
+id="discount"
+type="number"
+value="0">
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<b>Total Payable Amount</b>
+</td>
+
+<td>
+
+<input
+class="table-input"
+id="totalAmount"
+type="text"
+readonly>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ===== NOTE ===== -->
+
+<div class="note" id="noteSection" contenteditable="true">
+
+<div class="note-title">
+Note
+</div>
+
+<br>
+
+• Please keep this invoice for future treatment reference and clinic records.
+
+<br>
+
+• All charges mentioned are for consultation and dental treatment provided at the clinic.
+
+<br>
+
+• This is a computer generated invoice and does not require seal or signature.
+
+</div>
+
+<!-- ===== DECLARATION ===== -->
+
+<div class="note" contenteditable="true">
+
+<div class="note-title">
+Declaration
+</div>
+
+<br>
+
+We declare that the details and treatment charges mentioned in this invoice are true and correct.
+
+</div>
+
+<!-- ===== SIGN ===== -->
+
+<div
+class="authorised-area"
+id="authorisedArea"
+style="display:none;">
+
+<div class="authorised-box" contenteditable="true">
+
+<div class="sign-text">
+Authorised Signatory
+</div>
+
+<div>
+<b>For PUNAM DENTAL CLINIC</b>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===== BUTTONS ===== -->
+
+<div class="download-btn">
+
+<button onclick="addRow()">
+Add Row
+</button>
+
+<button onclick="deleteRow()">
+Delete Last Row
+</button>
+
+<button onclick="toggleSeal()">
+Computer Generated / Stamp
+</button>
+
+<button onclick="window.print()">
+Print / Save PDF
+</button>
+
+</div>
+
+<script>
+
+/* ===== AUTO HEIGHT ===== */
+
+function autoResize(element){
+
+    element.style.height = "auto";
+
+    element.style.height =
+    element.scrollHeight + "px";
+}
+
+/* ===== FORMAT ===== */
+
+function formatNumber(num){
+
+    return Number(num).toLocaleString(
+    'en-IN',
+    {
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    });
+}
+
+/* ===== UPDATE ===== */
+
+function updateRow(element){
+
+    let row = element.closest("tr");
+
+    let qty =
+    parseFloat(
+    row.querySelector(".qty").value
+    ) || 0;
+
+    let rate =
+    parseFloat(
+    row.querySelector(".rate").value
+    ) || 0;
+
+    let amount = qty * rate;
+
+    row.querySelector(".amount").value =
+    formatNumber(amount);
+
+    updateGrandTotal();
+}
+
+/* ===== TOTAL ===== */
+
+function updateGrandTotal(){
+
+    let amounts =
+    document.querySelectorAll(".amount");
+
+    let gross = 0;
+
+    amounts.forEach(field => {
+
+        gross += parseFloat(
+        field.value.replace(/,/g,'')
+        ) || 0;
+
+    });
+
+    document.getElementById("grossAmount").value =
+    formatNumber(gross);
+
+    let discount =
+    parseFloat(
+    document.getElementById("discount").value
+    ) || 0;
+
+    let total = gross - discount;
+
+    if(total < 0){
+        total = 0;
+    }
+
+    document.getElementById("totalAmount").value =
+    formatNumber(total);
+}
+
+/* ===== ADD ROW ===== */
+
+function addRow(){
+
+    let table =
+    document.getElementById("billTable");
+
+    let rowCount =
+    table.rows.length;
+
+    let row =
+    table.insertRow(-1);
+
+    row.innerHTML = `
+
+<td class="serialNo">${rowCount}</td>
+
+<td>
+
+<textarea
+class="particular-input"
+rows="1"
+oninput="autoResize(this)">
+New Treatment
+</textarea>
+
+</td>
+
+<td>
+
+<input
+class="table-input qty"
+type="number"
+value="1"
+min="0">
+
+</td>
+
+<td>
+
+<input
+class="table-input rate"
+type="number"
+value="0"
+min="0">
+
+</td>
+
+<td>
+
+<input
+class="table-input amount"
+type="text"
+value="0.00"
+readonly>
+
+</td>
+
+`;
+
+    attachCalculation();
+
+    updateGrandTotal();
+}
+
+/* ===== DELETE ===== */
+
+function deleteRow(){
+
+    let table =
+    document.getElementById("billTable");
+
+    if(table.rows.length > 2){
+
+        table.deleteRow(-1);
+
+        updateSerial();
+
+        updateGrandTotal();
+    }
+}
+
+/* ===== SERIAL ===== */
+
+function updateSerial(){
+
+    let serials =
+    document.querySelectorAll(".serialNo");
+
+    serials.forEach((item,index)=>{
+
+        item.innerText = index + 1;
+    });
+}
+
+/* ===== CALC ===== */
+
+function attachCalculation(){
+
+    let rows =
+    document.querySelectorAll("#billTable tr");
+
+    rows.forEach(row => {
+
+        let qty =
+        row.querySelector(".qty");
+
+        let rate =
+        row.querySelector(".rate");
+
+        if(qty){
+
+            qty.oninput = function(){
+
+                updateRow(this);
+            };
+        }
+
+        if(rate){
+
+            rate.oninput = function(){
+
+                updateRow(this);
+            };
+        }
+
+    });
+}
+
+/* ===== DISCOUNT ===== */
+
+document
+.getElementById("discount")
+.addEventListener(
+"input",
+updateGrandTotal
+);
+
+/* ===== TOGGLE SIGN ===== */
+
+let stampMode = false;
+
+function toggleSeal(){
+
+    stampMode = !stampMode;
+
+    let note =
+    document.getElementById("noteSection");
+
+    let sign =
+    document.getElementById("authorisedArea");
+
+    if(stampMode){
+
+        sign.style.display = "flex";
+
+        note.innerHTML = `
+
+<div class="note-title">
+Note
+</div>
+
+<br>
+
+• Please keep this invoice for future treatment reference and clinic records.
+
+<br>
+
+• All charges mentioned are for consultation and dental treatment provided at the clinic.
+
+`;
+
+    }else{
+
+        sign.style.display = "none";
+
+        note.innerHTML = `
+
+<div class="note-title">
+Note
+</div>
+
+<br>
+
+• Please keep this invoice for future treatment reference and clinic records.
+
+<br>
+
+• All charges mentioned are for consultation and dental treatment provided at the clinic.
+
+<br>
+
+• This is a computer generated invoice and does not require seal or signature.
+
+`;
+    }
+}
+
+/* ===== INIT ===== */
+
+window.onload = function(){
+
+    attachCalculation();
+
+    let qtys =
+    document.querySelectorAll(".qty");
+
+    qtys.forEach(field => {
+
+        updateRow(field);
+
+    });
+};
+
+</script>
+
+</body>
+</html>

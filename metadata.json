@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix GitHub Pro",
+  "description": "Manage, edit, delete, sync, import, and export GitHub repositories on Android with Material You design and home screen widgets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

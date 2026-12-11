@@ -1,0 +1,60 @@
+name: Build Debug APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-debug-apk:
+    name: Assemble Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+
+      - name: Prepare debug keystore
+        run: |
+          if [ ! -f debug.keystore ]; then
+            if [ -f debug.keystore.base64 ]; then
+              base64 -d debug.keystore.base64 > debug.keystore
+            else
+              printf '%s' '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' | base64 -d > debug.keystore
+            fi
+          fi
+          mkdir -p ~/.android
+          cp -f debug.keystore ~/.android/debug.keystore
+
+      - name: Grant execute permission for Gradle wrapper
+        run: chmod +x gradlew
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Print APK Signing SHA-1 & SHA-256
+        run: |
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          if [ -f "$APK_PATH" ]; then
+            keytool -printcert -jarfile "$APK_PATH" || true
+          fi
+          if [ -f ~/.android/debug.keystore ]; then
+            keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1:|SHA256:" || true
+          fi
+
+      - name: Upload app-debug.apk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

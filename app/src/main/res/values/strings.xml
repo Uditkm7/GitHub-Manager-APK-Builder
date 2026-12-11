@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">GitHub Pro</string>
+    <string name="widget_quick_access_description">Quickly view pinned GitHub repositories, sync status, and launch actions</string>
+</resources>
